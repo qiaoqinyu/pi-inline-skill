@@ -53,3 +53,16 @@ There is no state and nothing to uninstall.
 - One run: `pi -ne -e <path>/index.ts`
 - All extensions off: `pi -ne`
 - Remove it: `pi remove git:github.com/qiaoqinyu/inline-skill@main`
+
+## Tests
+
+```sh
+npm test          # 42 tests, no Pi install needed: test/hooks.mjs stubs the host
+npm run typecheck # needs the Pi install; link:deps points the host packages at it
+```
+
+`test/hooks.mjs` maps `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`
+to stand-ins under `test/stubs/`, so the suite runs on a fresh clone. `npm run
+typecheck` runs `scripts/link-deps.mjs` first, which symlinks the host packages
+from `~/.pi/agent/install/releases/<current version>`, so a typecheck never
+sees a registry copy of a different build.

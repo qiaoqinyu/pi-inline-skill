@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add the test suite (42 tests) and `npm run typecheck`, with the host packages
+  stubbed for tests and symlinked from the local Pi install for typechecking.
+
 ## 0.1.0
 
 First release as a standalone Pi package, extracted from the personal
