@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rename the repository and the package to `pi-inline-skill`, matching the
+  `pi-` prefix of the other Pi packages. GitHub redirects the old name.
 - Add the test suite (42 tests) and `npm run typecheck`, with the host packages
   stubbed for tests and symlinked from the local Pi install for typechecking.
 

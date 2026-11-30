@@ -1,4 +1,4 @@
-# inline-skill
+# pi-inline-skill
 
 Invokes Pi skills anywhere in a prompt with `/skill:name`, not only at the
 start of the message.
@@ -40,7 +40,7 @@ appear as plain `<skill …>` text. Model input is unaffected.
 ## Install
 
 ```sh
-pi install git:github.com/qiaoqinyu/inline-skill@main
+pi install git:github.com/qiaoqinyu/pi-inline-skill@main
 ```
 
 A token only expands when its name matches a loaded skill; unknown names and
@@ -52,7 +52,7 @@ There is no state and nothing to uninstall.
 
 - One run: `pi -ne -e <path>/index.ts`
 - All extensions off: `pi -ne`
-- Remove it: `pi remove git:github.com/qiaoqinyu/inline-skill@main`
+- Remove it: `pi remove git:github.com/qiaoqinyu/pi-inline-skill@main`
 
 ## Tests
 
