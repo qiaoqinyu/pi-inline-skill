@@ -316,6 +316,22 @@ test("a new session re-reads the skill list", async () => {
 	assert.equal(harness.getCommandsCalls, 2);
 });
 
+test("a stale session cannot break the prompt or the menu", async () => {
+	// The first call already throws: a session behind pi was replaced before any
+	// session_start populated the cache.
+	const harness = createHarness({
+		getCommandsThrows: true,
+		baseSuggestions: commandMenu,
+	});
+
+	assert.equal(
+		(await harness.input("use /skill:alpha")).action,
+		"continue",
+	);
+	await harness.startSession();
+	assert.equal(await harness.suggest(["why /al"], 0, 7), null);
+});
+
 test("completion keeps working after the session behind pi was replaced", async () => {
 	const harness = createHarness({ baseSuggestions: commandMenu });
 	await harness.startSession();

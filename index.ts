@@ -50,7 +50,16 @@ export default function (pi: ExtensionAPI): void {
 	// Read once per session: the list is fixed until pi reloads skills, and calling into pi on every
 	// keystroke and prompt is wasted work that also fails once the session behind pi is replaced.
 	let skillCache: SkillInfo[] | undefined;
-	const skills = () => (skillCache ??= listSkills(pi));
+	// A stale `pi` (session replaced or reloaded) throws from getCommands. That must leave
+	// the prompt and the menu working, so a failed read counts as "no skills yet".
+	const skills = (): SkillInfo[] => {
+		try {
+			return (skillCache ??= listSkills(pi));
+		} catch {
+			skillCache = undefined;
+			return [];
+		}
+	};
 
 	pi.on("input", (event, ctx) => {
 		if (event.source === "extension") return { action: "continue" };
@@ -81,7 +90,12 @@ export default function (pi: ExtensionAPI): void {
 	});
 
 	pi.on("session_start", (_event, ctx) => {
-		skillCache = listSkills(pi);
+		try {
+			skillCache = listSkills(pi);
+		} catch {
+			// Retried by the next prompt or keystroke, once the session accepts calls again.
+			skillCache = undefined;
+		}
 		ctx.ui.addAutocompleteProvider((current) => ({
 			async getSuggestions(lines, cursorLine, cursorCol, options) {
 				const beforeCursor = (lines[cursorLine] ?? "").slice(0, cursorCol);
